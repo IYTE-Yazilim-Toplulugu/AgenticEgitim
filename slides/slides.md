@@ -14,7 +14,9 @@ mdc: true
 Efe Tamtürk · Yazılım Topluluğu · 10 Aralık 2026
 
 <!--
-Hoş geldiniz. Bugün AI'ı sohbet penceresinden çıkarıp size iş yaptıran bir araca nasıl dönüştüreceğimizi konuşacağız. Sonunda elinizde iki şey olsun istiyorum: kafada net bir model, yarın uygulayabileceğiniz beş alışkanlık.
+Hoş geldiniz arkadaşlar · bugün AI'ı sohbetten çıkarıp iş yaptıran araca çeviriyoruz
+
+Sonunda: kafada bir model + yarın uygulayacağınız 5 alışkanlık
 -->
 
 ---
@@ -33,7 +35,11 @@ Hoş geldiniz. Bugün AI'ı sohbet penceresinden çıkarıp size iş yaptıran b
 </v-click>
 
 <!--
-[Diyaloğu sesli oku, kısa bir sessizlik bırak.] Bunu yaşamayan var mı? AI "düzelttim" diyor, çalıştırıyorsunuz, hata yerinde duruyor. İlginç olan şu: model yalan söylemiyor, gerçekten düzelttiğini sanıyor. Neden böyle olduğunu sunumun sonunda siz söyleyeceksiniz, aklınızda tutun.
+Diyaloğu oku, sus · "Bunu yaşamayan var mı?"
+
+[tık] Yalan söylemedi, gerçekten düzelttiğini sanıyor
+
+"Neden olduğunu sonunda siz söyleyeceksiniz, aklınızda tutun"
 -->
 
 ---
@@ -47,7 +53,9 @@ Hoş geldiniz. Bugün AI'ı sohbet penceresinden çıkarıp size iş yaptıran b
 5. **Soru-cevap**
 
 <!--
-Dört durağımız var. Önce temeller: model aslında neye bakıyor. Sonra agent araçları: Claude Code, CLAUDE.md, skill'ler, MCP. Sonra nasıl konuşulur, en sonda da ileri konular ve güvenlik. Soruları beklemeyin, aklınıza geldiği an sorun.
+4 durak + soru-cevap · ilk kısım teori, sonra araç, sonra nasıl konuşulur, sonra ileri
+
+"Soruları beklemeyin, aklınıza geldiği an sorun"
 -->
 
 ---
@@ -57,7 +65,9 @@ layout: center
 # AI, verdiğin bilgi kadar güçlüdür.
 
 <!--
-Bugün söyleyeceğim her şeyin özeti bu cümle. Aynı model biriyle harika iş çıkarıyor, diğeriyle saçmalıyor. Fark çoğu zaman modelde değil, modelin önüne ne konduğunda. Bunu nasıl kontrol edeceğinizi göstereceğim.
+Aynı model biriyle harika, öbürüyle saçma · fark modelde değil, önüne ne koyduğunuzda
+
+"Bugün bunu nasıl kontrol edeceğinizi göreceğiz"
 -->
 
 ---
@@ -67,7 +77,7 @@ layout: section
 # 1 · Temeller
 
 <!--
-İlk 25 dakika teori. Ama bu kısmı anlarsanız geri kalan her şey "tabii ki öyle" diye oturacak.
+25 dk teori · "bunu anlarsanız gerisi 'tabii ki' diye oturacak"
 -->
 
 ---
@@ -95,7 +105,11 @@ layout: section
 <div class="mt-4 text-base opacity-60 text-center">Sunumun geri kalanı bu üçünün üstüne kurulu.</div>
 
 <!--
-Üç imge vereceğim, bütün sunum bunların üstüne kurulu. Model beyin: düşünen, kelime üreten kısım. Context masa: o an beynin önünde duran her şey; masada olmayanı bilmez. Harness el kolu: beynin dünyaya uzanan kısmı. **Neden önemli:** bir şey ters gittiğinde "model aptal" demek yerine "masada ne vardı, el nereye uzanabiliyordu" diye sorarsanız sorunu bulursunuz.
+Sor: "Bir AI'a mesaj attığınızda aslında kaç parça çalışıyor?"
+
+Beyin = düşünen · masa = önünde duran her şey, masada olmayanı bilmez · el kolu = dünyaya uzanan
+
+**Neden:** bir şey ters gidince "model aptal" değil, "masada ne vardı, el nereye uzanıyordu?" diye sorun
 -->
 
 ---
@@ -119,7 +133,13 @@ layout: section
 </v-click>
 
 <!--
-Model metni harf harf değil, kelime parçalarıyla okur. Bunlara token diyoruz. Türkçede ekler yüzünden bir kelime çok parçaya bölünüyor, sözlük de İngilizce ağırlıklı; o yüzden aynı anlam Türkçede genelde daha çok token tutar. **Neden önemli:** hem fiyat hem masa boyutu token'la ölçülür. **Ne yapmalı:** Türkçe yazmaya devam edin ama uzatmayın; teknik terimleri İngilizce bırakmak sorun değil.
+Sor: "Model metni harf harf mi okuyor?" · hayır, kelime parçası
+
+Örneğe göster: Türkçe kelime kaç parçaya bölünüyor
+
+**Neden önemli:** fiyat da masa boyutu da token'la ölçülür · Türkçe daha pahalı (ekler + İngilizce sözlük)
+
+[tık] **Ne yapmalı:** Türkçe yazın ama uzatmayın, teknik terim İngilizce kalabilir
 -->
 
 ---
@@ -142,7 +162,11 @@ Model metni harf harf değil, kelime parçalarıyla okur. Bunlara token diyoruz.
 > "Kısa cevap ver", "yalnız değişen satırları göster" demek hem hızlı hem ucuz.
 
 <!--
-Input: sizin gönderdiğiniz her şey. Output: modelin yazdığı. Output daha pahalı, çünkü model her token'ı bir öncekine bakarak tek tek üretiyor; input'u ise toplu okuyor. **Ne yapmalı:** "Kısa cevap ver", "yalnız değişen satırları göster" demek hem hızlandırır hem ucuzlatır.
+Input = siz gönderiyorsunuz · output = model yazıyor
+
+Sor: "Hangisi pahalı?" · output, çünkü tek tek üretiliyor; input toplu okunuyor
+
+**Ne yapmalı:** "kısa cevap ver", "yalnız değişen satırları göster"
 -->
 
 ---
@@ -173,7 +197,15 @@ Input: sizin gönderdiğiniz her şey. Output: modelin yazdığı. Output daha p
 > Konu değişince yeni sohbet aç.
 
 <!--
-Çoğu kişinin bilmediği şey bu. Modelin hafızası yok; her mesajda harness bütün sohbeti baştan gönderiyor. 30. mesajı yazdığınızda önceki 29'u yeniden okunuyor. Önbellek bunu ucuzlatıyor ama masa yine doluyor. **Ne yapmalı:** konu değişince yeni sohbet açın.
+Sor: "Bu ne demek?" · diyelim ki chat'i açtım, bir mesaj attım: sadece o gitti, yanıt geldi
+
+[tık] 2. mesaj: 1. mesajım + cevabı + yeni mesaj beraber gidiyor
+
+[tık] 3. mesaj: 1 + cevabı + 2 + cevabı + 3, hepsi yeniden
+
+**Neden:** modeller hafızasızdır arkadaşlar, sadece token üretme makinesi · hatırlatmanın tek yolu metni masaya tekrar koymak · önbellek bunu ucuzlatır ama masa yine dolar
+
+**Ne yapmalı:** bundan ötürü, özellikle kod yazarken yeni bir işe geçince yeni chat açın
 -->
 
 ---
@@ -182,20 +214,40 @@ layout: two-cols
 
 # Context = masa
 
-<img src="/img/masa.png" class="h-64 mx-auto mt-10" />
+<img src="/img/masa.png" class="h-36 mx-auto mt-4" />
+
+- Masa sınırlı (context window).
+- Dolunca eskiler düşer ya da özetlenir; model kenardakileri kaçırır.
+- Uzun sohbette ilk kurallar silikleşir: model **kayar**.
 
 ::right::
 
-<div class="pl-6 pt-16 space-y-4">
+<div class="pl-6 pt-14">
 
-- Masa sınırlı (context window).
-- Masa dolunca eski şeyler masadan düşer ya da özetlenir; model kenardakileri kaçırmaya başlar.
-- Uzun sohbette model yavaş yavaş **kayar**: ilk konuştuğunuz kurallar silikleşir.
+**Masada neler var?**
+
+- Sistem promptu <span class="opacity-60">(aracın kendi talimatı)</span>
+- `CLAUDE.md`
+- Sohbet geçmişi
+- Araç çıktıları <span class="opacity-60">(okunan dosyalar, komut sonuçları)</span>
+- **Senin prompt'un**
+
+<v-click>
+
+<div class="border-2 border-black rounded-lg p-3 mt-4">Prompt, masaya <b>senin</b> koyduğun kısım. Çoğu zaman en küçüğü.</div>
+
+</v-click>
 
 </div>
 
 <!--
-Masanın boyutu sınırlı. Dolmaya başlayınca eskiler masadan düşüyor ya da özetleniyor, model kenardakileri gözden kaçırıyor. Uzun bir sohbette başta söylediğiniz kuralların yavaş yavaş silikleşmesi bundan. **Neden önemli:** "model aptallaştı" dediğiniz anların çoğu aslında masanın dolması.
+Sor: "Masada neler var?" · listeyi okuyun: sistem promptu, CLAUDE.md, geçmiş, araç çıktıları, sizin prompt'unuz
+
+[tık] Prompt, masaya sizin koyduğunuz kısım, çoğu zaman en küçüğü · bu oturumda ben tek kelime yazmadan masa 45 bin token'dı, benim mesajlarım birkaç yüz
+
+Masa sınırlı · dolunca eskiler düşer, uzun sohbette ilk kurallar silikleşir
+
+**Neden:** "model aptallaştı" dediğiniz anların çoğu masanın dolması
 -->
 
 ---
@@ -208,29 +260,47 @@ Masanın boyutu sınırlı. Dolmaya başlayınca eskiler masadan düşüyor ya d
 - Masaya ne koyduğunu seç: bütün repoyu değil, ilgili dosyaları ver.
 
 <!--
-Dört alışkanlık. Bir konu, bir sohbet. Uzun işte "şu ana kadarı özetle" deyip özeti yeni sohbete taşıyın. Her seferinde tekrar yazdığınız kuralları bir dosyaya koyun, birazdan göreceğiz. Bir de masaya ne koyduğunuzu seçin: bütün projeyi değil, ilgili dosyaları verin.
+Bir konu = bir sohbet · uzun işte "şu ana kadarı özetle" → yeni sohbete taşı
+
+Hep yazdığınız kural → dosyaya (birazdan CLAUDE.md) · bütün repoyu değil ilgili dosyaları verin
 -->
 
----
-layout: two-cols
 ---
 
 # Harness = el kolu
 
-<div class="pt-6 space-y-4">
-
-- **ChatGPT de bir harness.** Model aynı türden bir beyin; fark, **elin nereye uzandığı**.
-- **Chat:** el yalnız sohbet kutusuna uzanır. Sen kopyala-yapıştır yaparsın.
-- **Agent:** el dosyalarına, terminaline, takvimine uzanır. Okur, çalıştırır, sonucu görür.
-
+<div class="flex items-center gap-6 mt-2">
+  <img src="/img/el-kolu.png" class="h-28" />
+  <div class="text-xl"><b>Harness:</b> modelin etrafındaki program.<br>Mesajı modele götürür, cevabı getirir, araçları çalıştırır.</div>
 </div>
 
-::right::
+<div class="grid grid-cols-2 gap-6 mt-6">
+  <div class="border-2 border-black rounded-lg p-5">
+    <div class="text-sm opacity-60">ChatGPT, claude.ai</div>
+    <div class="text-xl font-bold mb-2">Chat</div>
+    <div>El yalnız <b>sohbet kutusuna</b> uzanır.<br>Kopyala-yapıştırı <b>sen</b> yaparsın.</div>
+  </div>
+  <div class="border-2 border-black rounded-lg p-5">
+    <div class="text-sm opacity-60">Claude Code, Codex</div>
+    <div class="text-xl font-bold mb-2">Agent</div>
+    <div>El <b>dosyalara, terminale, takvime</b> uzanır.<br>Okur, çalıştırır, sonucu <b>kendisi</b> görür.</div>
+  </div>
+</div>
 
-<img src="/img/el-kolu.png" class="h-64 mx-auto mt-16" />
+<v-click>
+
+<div class="mt-6 text-xl text-center">İkisinde de harness var. Fark: <b>elin nereye uzandığı.</b></div>
+
+</v-click>
 
 <!--
-Burada önemli bir düzeltme var. ChatGPT de bir harness; "chat'te harness yok" diye bir şey yok. Fark elin nereye uzandığında. Chat'te el sadece sohbet kutusuna uzanıyor, kopyala-yapıştırı siz yapıyorsunuz. Agent'ta el dosyalarınıza, terminalinize, takviminize uzanıyor: okuyor, çalıştırıyor, sonucu kendisi görüyor.
+Sor: "Mesajınızı modele kim götürüyor?" · harness: modelin etrafındaki program
+
+Chat kutusu: el sadece sohbete uzanıyor, kopyala-yapıştırı siz yapıyorsunuz
+
+Agent kutusu: el dosyaya, terminale, takvime uzanıyor, sonucu kendisi görüyor
+
+[tık] ChatGPT de bir harness · fark elin nereye uzandığında
 -->
 
 ---
@@ -248,7 +318,11 @@ Burada önemli bir düzeltme var. ChatGPT de bir harness; "chat'te harness yok" 
 > **Agent = döngü içinde araç kullanan model.**
 
 <!--
-Tabloyu satır satır okuyalım. [Oku.] Fark son satırda: agent hatayı kendisi okuyup tekrar deniyor. Agent'ın tanımı bu kadar basit: döngü içinde araç kullanan bir model. **Neden önemli:** bu döngü hem gücü hem riski getiriyor; ikisini de konuşacağız.
+Tabloyu satır satır oku · son satır önemli: agent hatayı kendisi okuyup tekrar deniyor
+
+**Tanım:** agent = döngü içinde araç kullanan model
+
+"Bu döngü hem gücü hem riski getiriyor, ikisini de konuşacağız"
 -->
 
 ---
@@ -258,7 +332,7 @@ layout: section
 # 2 · Agent araçları
 
 <!--
-Şimdi araçlar. Örnekleri Claude Code üzerinden vereceğim ama hepsinde aynı fikirler var.
+Örnekler Claude Code üzerinden, fikirler hepsinde aynı
 -->
 
 ---
@@ -275,7 +349,9 @@ layout: section
 > Bugün örnekler Claude Code üzerinden; fikirler hepsinde aynı.
 
 <!--
-Claude Code, Codex, Gemini CLI ve Antigravity terminalde çalışıyor; Cursor ve Copilot editörün içinde. Hangisini seçtiğinizden çok, bugün anlatacağım kavramları bilmeniz önemli. Biri çıkar, biri batar; masa, el kolu ve talimat dosyası hepsinde var.
+Claude Code, Codex, Gemini CLI / Antigravity · editörde Cursor, Copilot
+
+"Hangisi olduğu değil, kavramlar önemli: biri çıkar biri batar, masa ve el kolu hepsinde var"
 -->
 
 ---
@@ -301,7 +377,9 @@ Claude Code, Codex, Gemini CLI ve Antigravity terminalde çalışıyor; Cursor v
 <div class="mt-8 text-base opacity-60 text-center">Her tur yine bir mesaj: masa her turda büyür.</div>
 
 <!--
-Oku, düşün, araç çağır, sonucu gör, tekrarla. İş bitene ya da size soru sorana kadar böyle döner. Dikkat edin: her tur yine bir mesaj, yani masa her turda büyüyor. Uzun bir agent işinin pahalı olmasının sebebi bu.
+Oku → düşün → araç çağır → sonucu gör → tekrar · bitince ya da size soru sorunca çıkar
+
+**Neden pahalı:** her tur yine bir mesaj → slayt 9 → masa her turda büyür
 -->
 
 ---
@@ -326,7 +404,13 @@ Oku, düşün, araç çağır, sonucu gör, tekrarla. İş bitene ya da size sor
 </v-click>
 
 <!--
-Bu slayt bu haftanın haberi. Microsoft'tan bir makale: modele yalnız bir shell, kendi hafızası ve bir sayaç verip gerisine karışmayınca güçlü modellerde Claude Code'un, Codex'in kendi harness'larını geçmiş, hem de daha ucuza. Anthropic'ten Lance Martin de bu hafta salı günü bir yazı yayımladı: eski modeller için eklenen kurallar yeni modellerde ölü ağırlık oluyor; Claude Code sistem promptunun %80'inden fazlasını silmiş. [v-click] Ama dikkat: zayıf modellerde tersi geçerli, onlar daha çok yönlendirme istiyor.
+Sor: "Agent'a daha çok kural mı lazım, daha az mı?"
+
+Microsoft Freehand: sadece shell + hafıza + sayaç → güçlü modelde Claude Code, Codex harness'larını geçti, daha ucuza
+
+Lance Martin (Anthropic), salı günü: eski kurallar yeni modelde ölü ağırlık · Claude Code sistem promptunun %80'ini sildi
+
+[tık] **Ama:** zayıf modelde tersi, o yönlendirme ister
 -->
 
 ---
@@ -339,7 +423,11 @@ Bu slayt bu haftanın haberi. Microsoft'tan bir makale: modele yalnız bir shell
 - Geri alınamaz işlere (silme, gönderme, ödeme) yine onay koy.
 
 <!--
-**Ne yapmalı:** güçlü bir modele adım adım tarif yazmayın, hedefi ve sınırı yazın. Talimat dosyanızı şişirmeyin, çünkü her satırı her turda masaya konuyor. Ara ara eski kurallara bakıp "bu hâlâ gerekli mi" diye sorun. Bir istisna var: silme, gönderme, ödeme gibi geri alınamaz işlere yine onay koyun.
+Güçlü modele adım adım tarif değil, hedef + sınır
+
+CLAUDE.md'yi şişirmeyin (her satır her tur) · ara ara "bu kural hâlâ gerekli mi?"
+
+Geri alınamaz iş (silme, gönderme, ödeme) → yine onay
 -->
 
 ---
@@ -351,7 +439,11 @@ Bu slayt bu haftanın haberi. Microsoft'tan bir makale: modele yalnız bir shell
 - Diğer araçlarda adı: `AGENTS.md` (Codex, Gemini vb. okur).
 
 <!--
-README insanlar için, CLAUDE.md agent için: proje nasıl çalışır, nasıl test edilir, neye dokunulmaz. Harness bu dosyayı her turda masaya koyuyor, yani her satırı her mesajda token demek. Codex ve diğerleri aynı işi AGENTS.md ile yapıyor. **Neden önemli:** aynı şeyi her sohbette tekrar yazmak yerine bir kez dosyaya yazıyorsunuz.
+README insan için, CLAUDE.md agent için: nasıl çalışır, nasıl test edilir, neye dokunulmaz
+
+**Neden:** her sohbette tekrar yazmak yerine bir kez dosyaya · harness her turda masaya koyuyor
+
+Codex vb. → AGENTS.md
 -->
 
 ---
@@ -385,7 +477,11 @@ README insanlar için, CLAUDE.md agent için: proje nasıl çalışır, nasıl t
 <div class="mt-5 text-base opacity-60">Gerçek örnek: bu sunumu hazırlayan asistanda <code>CLAUDE.md</code> yalnız <code>@AGENTS.md</code> der; asıl kurallar <code>AGENTS.md</code>'de, her agent aynı dosyayı okur.</div>
 
 <!--
-Örneğe bakın: komutlar, yasaklar, proje kuralları. Hepsi kısa ve hepsi modelin kendi başına bilemeyeceği şeyler. "Temiz kod yaz" gibi bir satır boşa token, model onu zaten biliyor. Benim kullandığım asistanda CLAUDE.md tek satır, asıl kurallar AGENTS.md'de; böylece hangi agent'ı açarsam açayım aynı dosyayı okuyor.
+Örneği oku: komut, yasak, proje kuralı · hepsi modelin kendi bilemeyeceği şeyler
+
+"Temiz kod yaz" = boşa token, zaten biliyor
+
+Benim asistan: CLAUDE.md tek satır → AGENTS.md · hangi agent'ı açsam aynı dosya
 -->
 
 ---
@@ -397,7 +493,11 @@ README insanlar için, CLAUDE.md agent için: proje nasıl çalışır, nasıl t
 - Neden: 50 skill'in tamamını masaya koysan masa dolar. Kütüphane kataloğu gibi: önce künye, gerekince kitap.
 
 <!--
-Skill bir iş için hazırlanmış talimat paketi: "PDF nasıl doldurulur", "sunum nasıl hazırlanır" gibi. Başta masaya yalnızca adı ve kısa açıklaması konuyor, gövdesi lazım olunca açılıyor. **Neden:** 50 skill'in tamamını masaya koysanız masa daha işe başlamadan dolar. Kütüphane kataloğu gibi düşünün: önce künyeye bakarsınız, kitabı gerekince alırsınız.
+Sor: "50 talimat paketiniz var, hepsini masaya mı koyarsınız?"
+
+Başta yalnız ad + açıklama · gövde lazım olunca açılır
+
+Kütüphane kataloğu: önce künye, gerekince kitap
 -->
 
 ---
@@ -411,7 +511,11 @@ Skill bir iş için hazırlanmış talimat paketi: "PDF nasıl doldurulur", "sun
 <div class="mt-8 text-base opacity-60">Demoda: takvime MCP ile etkinlik ekleyeceğiz.</div>
 
 <!--
-MCP, agent'ı takvim, Drive, GitHub gibi dış servislere bağlayan ortak bir priz standardı. Bir kez yazılan bir MCP sunucusunu her uyumlu agent kullanabiliyor. Sık yapılan bir karışıklık: MCP, computer use değil. MCP servisle düzgün bir arayüzden konuşmak; computer use ise ekran görüntüsü alıp fareyle tıklamak. Birazdan takvime MCP ile etkinlik ekleyeceğiz.
+Agent'ı takvim, Drive, GitHub'a bağlayan ortak priz · bir kez yazılır, her agent takar
+
+**Karıştırmayın:** MCP ≠ computer use · MCP düzgün arayüz, computer use ekran görüntüsü + fare
+
+"Birazdan takvime MCP ile etkinlik ekleteceğiz"
 -->
 
 ---
@@ -424,7 +528,11 @@ MCP, agent'ı takvim, Drive, GitHub gibi dış servislere bağlayan ortak bir pr
 > "Her seferinde şunu yapmayı unutma" dediğin şey hook olmalı, prompt değil.
 
 <!--
-Hook "her X olduğunda Y yap" demek: dosya düzenlenince formatter çalışsın, tehlikeli bir komuttan önce kontrol yapılsın. Önemli nokta: hook'u model değil harness çalıştırıyor, yani model unutsa bile oluyor. **Ne yapmalı:** prompt'a "şunu sakın unutma" diye yazdığınız her şey aslında bir hook adayı.
+"Her X olunca Y yap": düzenleme sonrası formatter, tehlikeli komut öncesi kontrol
+
+**Neden:** hook'u model değil harness çalıştırır → model unutsa da olur
+
+**Ne yapmalı:** prompt'a "sakın unutma" yazdığınız her şey hook adayı
 -->
 
 ---
@@ -437,7 +545,9 @@ Hook "her X olduğunda Y yap" demek: dosya düzenlenince formatter çalışsın,
 > Basit iş (yeniden adlandır, format) → düşük; tasarım, zor hata → yüksek. Her şeye `max` vermek parayı yakar.
 
 <!--
-Efor, modelin cevap vermeden önce ne kadar düşüneceği. Yüksek efor daha iyi plan demek ama daha çok token ve süre de demek. **Ne yapmalı:** yeniden adlandırma, format gibi basit işlerde düşük; tasarım ya da zor bir hatada yüksek. Her şeye max vermek parayı yakmaktır.
+Cevaptan önce ne kadar düşüneceği · yüksek = iyi plan ama çok token ve süre
+
+**Ne yapmalı:** basit iş düşük, tasarım / zor hata yüksek · her şeye max = para yakmak
 -->
 
 ---
@@ -450,9 +560,9 @@ layout: center
 2. Takvim MCP: *"Gelecek perşembeye etkinlik ekle, sonra sil"*
 
 <!--
-[DEMO.md → Demo 1 ve 2, ~8 dk.] Şimdi anlattıklarımızı canlı görelim. Aynı isteği önce chat'e, sonra Claude Code'a vereceğim; sonra takvime MCP ile bir etkinlik ekleteceğim.
+→ DEMO.md Demo 1 + 2 (~8 dk)
 
-[Mola, 5 dk.]
+Sonra 5 dk mola
 -->
 
 ---
@@ -462,19 +572,72 @@ layout: section
 # 3 · Nasıl konuşulur
 
 <!--
-Aynı araçla biri harika sonuç alıyor, diğeri almıyor. Bu kısım o farkla ilgili.
+Aynı araçla biri harika sonuç alıyor, biri almıyor · fark burada
 -->
 
 ---
 
-# Zayıf model, güçlü model
+# İyi bir prompt'un 4 parçası
 
-- **Zayıf / ucuz model:** ne istediğini adım adım, örnekle anlat.
-- **Güçlü model:** niyeti okur. Ama **okuyacağı bilgiyi yine sen verirsin**.
-- **Her ikisinde:** bağlam (ne yapıyoruz, neden, kim için) + bitti ölçütü.
+<div class="grid grid-cols-4 gap-4 mt-8 text-center">
+  <div class="border-2 border-black rounded-lg p-4"><div class="text-2xl font-bold">Ne</div><div class="mt-2">yapılacak iş</div></div>
+  <div class="border-2 border-black rounded-lg p-4"><div class="text-2xl font-bold">Neden</div><div class="mt-2">bağlam, kim için</div></div>
+  <div class="border-2 border-black rounded-lg p-4"><div class="text-2xl font-bold">Sınır</div><div class="mt-2">ne yapılmayacak, uzunluk, biçim</div></div>
+  <div class="border-2 border-black rounded-lg p-4"><div class="text-2xl font-bold">Bitti</div><div class="mt-2">ne zaman tamam sayılır</div></div>
+</div>
+
+<v-click>
+
+<div class="mt-10"></div>
+
+- **Zayıf / ucuz model:** "nasıl"ı da yaz: adım adım, örnekle.
+- **Güçlü model:** niyeti okur; ama okuyacağı bilgiyi yine **sen** verirsin.
+
+</v-click>
 
 <!--
-Ucuz ya da zayıf bir modele ne istediğinizi adım adım, örnekle anlatmanız gerekir. Güçlü model niyetinizi okur, ama okuyacağı bilgiyi yine siz veriyorsunuz. **Ne yapmalı:** ikisinde de üç şey yazın: ne yapıyoruz, neden ve "bitti" ne demek.
+Sor: "Prompt'u kim yazıyor?" · masada en küçük kısım ama tek sizin kontrolünüzdeki
+
+Ne · neden · sınır · bitti · dördünü yazın
+
+[tık] Zayıf modele "nasıl"ı da yazın (adım adım, örnek) · güçlü niyeti okur ama bilgiyi yine siz verirsiniz
+-->
+
+---
+
+# Aynı iş, üç prompt
+
+<div class="text-sm opacity-60 mb-3">İş: kulübün yarınki etkinliği için Instagram duyurusu</div>
+
+<div class="grid grid-cols-3 gap-4">
+  <div class="border-2 border-black border-dashed rounded-lg p-4 opacity-70">
+    <div class="font-bold mb-2">Kötü</div>
+    <div>"Duyuru yaz."</div>
+  </div>
+  <div v-click class="border-2 border-black rounded-lg p-4">
+    <div class="font-bold mb-2">Zayıf model için</div>
+    <div class="text-base">"Agentic AI eğitimi, 10 Aralık 18:00, D1. 3 kısa paragraf yaz: 1. paragraf bir soru, 2. paragraf ne öğrenecekleri, 3. paragraf tarih ve yer. Örnek: <i>'AI'a kod yazdırıp çalışmadığını gördün mü? …'</i>"</div>
+  </div>
+  <div v-click class="border-2 border-black rounded-lg p-4">
+    <div class="font-bold mb-2">Güçlü model için</div>
+    <div class="text-base">"Yarınki Agentic AI eğitimine 1. sınıfları çekmek istiyoruz; çoğu AI'ı sadece chat olarak kullanmış, korkutmasın. 10 Aralık 18:00, D1. En fazla 80 kelime, emoji yok."</div>
+  </div>
+</div>
+
+<v-click>
+
+<div class="mt-6 text-xl text-center">Zayıf modele <b>nasıl</b> yapacağını, güçlüye <b>neden</b> yaptığını anlat.</div>
+
+</v-click>
+
+<!--
+Sor: "Duyuru yaz" deseniz ne gelir? · ortalama bir metin, ne olduğunu bilmiyor
+
+[tık] Zayıf model: biçim + örnek → kalıbı kopyalar, tutarlı olur
+
+[tık] Güçlü model: hedef + kitle + sınır → nasıl yapacağını kendisi bulur
+
+[tık] Zayıfa "nasıl", güçlüye "neden" · slayt 18'i hatırlatın: hedef + sınır
 -->
 
 ---
@@ -495,7 +658,11 @@ Ucuz ya da zayıf bir modele ne istediğinizi adım adım, örnekle anlatmanız 
 > **Neden:** model sana katılmaya meyillidir; evet/hayır sorusu "evet"e çeker. Açık uçlu eleştiri istemek o eğilimi kırar.
 
 <!--
-"Bu doğru mu?" diye sorarsanız çoğu zaman "evet, doğru görünüyor" gelir. **Neden:** model size katılmaya meyilli, evet/hayır sorusu da onu "evet"e çeker. "Bunun en zayıf üç noktası ne?" diye sorduğunuzda bu eğilim kırılıyor ve somut sorunlar geliyor. [İstersen DEMO 3: aynı kodu iki soruyla sor.]
+Sor: "Bu doğru mu?" deyince ne gelir? · "evet, doğru görünüyor"
+
+**Neden:** model size katılmaya meyilli, evet/hayır sorusu "evet"e çeker
+
+**Ne yapmalı:** "en zayıf 3 noktası ne?" → somut sorunlar · (istersen Demo 3)
 -->
 
 ---
@@ -520,7 +687,11 @@ Ucuz ya da zayıf bir modele ne istediğinizi adım adım, örnekle anlatmanız 
 <div class="mt-6 text-base opacity-60">Gerçek akış: Claude'da plan → başka bir agent uygular → Claude diff'i inceler.</div>
 
 <!--
-Kod yazdırmadan önce tartışın: "Neyi yanlış varsayıyorum, başka hangi seçenekler var?" Sonra planı bir dosyaya yazın. **Neden dosya:** sohbet kayar ama dosya kaymaz; agent her seferinde planı okur. Ben kendi projelerimde Claude'la planlıyorum, başka bir agent uyguluyor, Claude diff'i inceliyor; bu sunum da tam böyle hazırlandı, birazdan göstereceğim.
+Tartış → yol haritası → PLAN.md → uygula → diff
+
+Kod yazdırmadan önce: "neyi yanlış varsayıyorum, başka seçenek ne?"
+
+**Neden dosya:** sohbet kayar, dosya kaymaz · benim akış: Claude plan, başka agent uygular, Claude diff inceler (bu sunum da böyle)
 -->
 
 ---
@@ -536,7 +707,13 @@ Kod yazdırmadan önce tartışın: "Neyi yanlış varsayıyorum, başka hangi s
 > "Bitti" gelince sor: *"Hangi komutla doğruladın, çıktısı ne?"*
 
 <!--
-Kancaya dönelim: "Düzelttin mi?" "Evet." "Bitti" bir iddia, kanıt değil. Kanıt üç şey: diff'e bakmak (ne değişti), test (çalışıyor mu), git (bozulursa geri dönebilir miyim). **Ne yapmalı:** "bitti" gelince "hangi komutla doğruladın, çıktısı ne?" diye sorun. Çoğu zaman cevap "doğrulamadım" olacak. Kendi başımdan geçen bir örnek: bir agent'a bir cevabı dosyaya "aynen" kaydetmesini söyledim; "kaydettim" dedi, ama kayıttaki metin aslından yüz kelime kadar farklıydı.
+Kancaya dön: "Düzelttin mi?" "Evet." · "bitti" iddia, kanıt değil
+
+Kanıt: diff (ne değişti) · test (çalışıyor mu) · git (geri dönebilir miyim)
+
+Gerçek örnek: "aynen kaydettim" dedi, metin ~100 kelime farklıydı
+
+**Ne yapmalı:** "hangi komutla doğruladın, çıktısı ne?"
 -->
 
 ---
@@ -555,7 +732,9 @@ Kancaya dönelim: "Düzelttin mi?" "Evet." "Bitti" bir iddia, kanıt değil. Kan
 - Neden: test, "bitti"yi iddiadan kanıta çevirir. Agent'a net bir hedef verir.
 
 <!--
-Test Driven Development: önce kırılan bir test yazarsınız, sonra testi geçecek kodu, en son da düzenlersiniz. Agent'la bu çok iyi işliyor: testi insan yazıyor ya da onaylıyor, agent da test yeşile dönene kadar uğraşıyor. **Neden:** test, "bitti"yi iddiadan kanıta çeviriyor ve agent'a net bir hedef veriyor.
+Kırmızı → yeşil → düzenle · testi insan yazar/onaylar, agent yeşile kadar uğraşır
+
+**Neden:** test "bitti"yi iddiadan kanıta çevirir, agent'a net hedef verir
 -->
 
 ---
@@ -586,7 +765,11 @@ test("boş liste 0 döner", () => {
 </div>
 
 <!--
-Örnekte iki test var. Boş liste testi önemli, çünkü onu siz düşündünüz; agent kendi başına atlayabilirdi. Bir de CLAUDE.md'ye mutlaka "testleri değiştirme" yazın. **Neden:** test kırmızıyken en kısa yol testi silmek ya da beklenen değeri değiştirmek, ve agent bunu gerçekten yapabiliyor. Diff'te test dosyası değişmişse durun ve bakın.
+İki test: ortalama + boş liste · boş listeyi siz düşündünüz, agent atlayabilirdi
+
+CLAUDE.md'ye "testleri değiştirme" · **neden:** kırmızıyken en kısa yol testi silmek
+
+Diff'te test dosyası değiştiyse: dur, bak
 -->
 
 ---
@@ -599,7 +782,11 @@ test("boş liste 0 döner", () => {
 > Önemli karar öncesi yeni sohbet + özet; *"karşı tarafı savun"* iste.
 
 <!--
-Uzun bir sohbette model baştaki kurallarını silikleştirir ve sohbette öğrendiklerini her cevaba karıştırır. Bunu kendim denedim: aynı soruyu, kelimesi kelimesine, bir kez taze sohbette, bir kez 16 saat ve altı tur sonra sordum. İkinci cevap daha isabetliydi ama sohbetten öğrendiği bilgileri sorunun içinde varmış gibi sundu, kaynağını söylemedi. Dışarıdan bakan biri bunu fark edemez. **Ne yapmalı:** önemli bir karardan önce yeni bir sohbet açın, özeti verin ve "karşı tarafı savun" deyin.
+Kendi deneyim: aynı soru, taze sohbette ve 16 saat / 6 tur sonra
+
+İkinci cevap daha isabetli ama sohbette öğrendiğini soruda varmış gibi sundu, kaynak demedi
+
+**Ne yapmalı:** önemli karar öncesi yeni sohbet + özet + "karşı tarafı savun"
 -->
 
 ---
@@ -609,7 +796,7 @@ layout: section
 # 4 · İleri
 
 <!--
-Son bölüm: birden çok agent, maliyet ve güvenlik.
+Birden çok agent, maliyet, güvenlik
 -->
 
 ---
@@ -631,7 +818,11 @@ layout: two-cols
 <img src="/img/bina.png" class="h-64 mx-auto mt-16" />
 
 <!--
-Şef agent planlıyor, işi bölüyor; işçiler parçaları yapıyor; şef birleştirip denetliyor. Güzel tarafı şu: her işçinin kendi temiz masası var, şefin masası dolmuyor. **Ne zaman:** birbirinden bağımsız işlerde, örneğin aynı anda beş kaynağı araştırmak ya da bağımsız dosyalar yazmak.
+Şef planlar, böler · işçiler yapar · şef birleştirir, denetler
+
+Güzel tarafı: her işçinin temiz masası var, şefin masası dolmuyor
+
+**Ne zaman:** bağımsız işler (5 kaynağı aynı anda araştırmak, ayrı dosyalar)
 -->
 
 ---
@@ -646,7 +837,11 @@ layout: two-cols
 > Önce bağımsız parçalara böl, sonra paralelleştir.
 
 <!--
-1975'ten bir yazılım kuralı: geciken bir projeye insan eklemek onu daha da geciktirir. Binayı düşünün: 90 kişi 9 kişiden on kat hızlı bina yapamaz, çünkü temel kurumadan kat çıkılmıyor ve herkes birbirini bekliyor. Agent'larda da öyle: işler birbirine bağlıysa daha çok agent daha çok çakışma demek. **Ne yapmalı:** önce bağımsız parçalara bölün, sonra paralelleştirin.
+1975: geciken projeye insan eklemek onu daha da geciktirir
+
+Sor: "90 kişi 9 kişiden 10 kat hızlı bina yapar mı?" · temel kurumadan kat çıkmaz, herkes bekler
+
+**Ne yapmalı:** önce bağımsız parçalara böl, sonra paralelleştir
 -->
 
 ---
@@ -683,9 +878,13 @@ layout: two-cols
 <div class="text-sm opacity-60 mt-2">Kaynak: oturum kayıtlarındaki <code>usage</code> alanları · ayrıntı: <code>OLCUM.md</code></div>
 
 <!--
-Şimdi gördüğünüz slaytları ben yazmadım. Claude şef oldu: araştırdı, planı yazdı, sonucu denetledi, konuşma metnini yazdı. Slaytları Google'ın ucuz modeli Gemini 4 Hydrogen yazdı; görselleri de Hydrogen, Gemini'nin görsel aracını çağırarak çizdirdi. Tabloya bakın, sürpriz var: en çok token'ı işçi değil şef harcadı. **Neden:** şefin sohbeti uzundu, slayt 9'u hatırlayın, her turda bütün masa yeniden gidiyor; önbellek sayesinde ucuza geldi ama yine de en büyük kalem o.
+"Bu slaytları ben yazmadım" · Claude şef (plan, denetim, konuşma) · Hydrogen işçi (slayt + görsel)
 
-İşçi tarafında iki ders var. İlk tur hiçbir şey yazamadı, çünkü örnek dosyayı okuma iznini ona baştan vermemiştim. Düzeltme turu da ilk yazımdan pahalıya geldi, çünkü taşma kontrolü için kendine bir test betiği yazdı. "Ucuz sonunda pahalı"nın küçük bir örneği. **Ne yapmalı:** ucuz modele net tarif ve gereken izinleri baştan verin, denetimi güçlü modelde tutun.
+Tabloyu göster · sürpriz: en çok token'ı şef yedi · **neden:** uzun sohbet → slayt 9
+
+İşçi: 1. tur boşa (okuma izni yoktu) · düzeltme turu pahalı (kendine test betiği yazdı)
+
+Şefin hatası: 95 çağrı, masa 45k → 235k, düzeltmede bütün sunuma yeniden baktı · yeni kural: başlangıç noktası + yalnız diff
 -->
 
 ---
@@ -698,7 +897,11 @@ layout: two-cols
 > Ucuz modele **net plan** ver, çıktısını **güçlü modele denetlet**.
 
 <!--
-Pahalı modeli her işe koşmayın: plan ve denetim güçlü modele, net tarifli tekrar eden iş ucuz modele. Ama dikkat: ucuz sonunda pahalıya patlayabilir. Yanlış iş, düzeltme turları ve en çok da sizin zamanınız. **Ne yapmalı:** ucuz modele net bir plan verin, çıktısını güçlü modele denetletin.
+Plan ve denetim → güçlü model · net tarifli tekrar eden iş → ucuz model
+
+"Ucuz sonunda pahalı" olabilir: yanlış iş + düzeltme + sizin zamanınız
+
+**Ne yapmalı:** ucuza net plan, güçlüye denetim
 -->
 
 ---
@@ -710,7 +913,9 @@ Pahalı modeli her işe koşmayın: plan ve denetim güçlü modele, net tarifli
 - **Eksisi:** genelde en iyi kapalı modellerden zayıf; güvenlik filtreleri gevşek ya da kaldırılmış olabilir, sorumluluk sende.
 
 <!--
-Önemli bir ayrım: açık ağırlık, açık kaynak demek değil. Açık ağırlıkta eğitilmiş model dosyasını indirebiliyorsunuz; eğitim verisi ve kodu çoğu zaman açık değil. Artısı: kendi bilgisayarınızda çalışır, veriniz dışarı çıkmaz. Eksisi: genelde en iyi kapalı modellerden zayıf ve güvenlik filtreleri gevşetilmiş olabilir; o durumda sorumluluk tamamen sizde.
+Açık ağırlık ≠ açık kaynak · dosyayı indirirsiniz, veri ve kod çoğu zaman kapalı
+
+Artı: kendi makinenizde, veri dışarı çıkmaz · eksi: daha zayıf, filtreler gevşek olabilir → sorumluluk sizde
 -->
 
 ---
@@ -723,7 +928,11 @@ Pahalı modeli her işe koşmayın: plan ve denetim güçlü modele, net tarifli
 - **Bash'in zayıf yanı:** harness'a yalnız bir komut metni gider; denetlemesi zor. Geri alınamaz işler için ayrı araç + onay.
 
 <!--
-Agent'ın eli neye uzanıyorsa hatası da oraya uzanır: dosyalarınıza, terminalinize, mailinize. Başta her komutta sorsun, güvendikçe gevşetin. Agent'ı proje klasörüne kapatan ve ağını kesen bir sandbox kullanın. Bash'in zayıf yanı da şu: harness'a yalnızca bir komut metni gidiyor, ne yapacağını denetlemek zor. O yüzden geri alınamaz işlere ayrı araç ve onay koyun.
+Eli neye uzanıyorsa hatası da oraya · başta her komutta sorsun, güvendikçe gevşetin
+
+Sandbox: klasöre kapat, ağı kes
+
+Bash: harness'a sadece komut metni gider, denetlemesi zor → geri alınamaz işe ayrı araç + onay
 -->
 
 ---
@@ -739,7 +948,11 @@ Agent'ın eli neye uzanıyorsa hatası da oraya uzanır: dosyalarınıza, termin
 </div>
 
 <!--
-Model, okuduğu bir metnin içindeki talimatla sizin talimatınızı her zaman ayıramıyor. Risk sadece sizin yapıştırdığınız metin değil; agent'ın okuduğu her şey: web sayfası, bir README, GitHub issue'su, mail, MCP çıktısı. [Örneği göster.] Bu satır sayfada görünmüyor ama agent okuyor.
+Sor: "Agent bir README okuyor, içinde gizli bir satır var, ne olur?"
+
+Model okuduğu metindeki talimatla sizinkini her zaman ayıramaz
+
+Risk: web, README, issue, mail, MCP çıktısı · örneği göster, sayfada görünmüyor ama agent okuyor
 -->
 
 ---
@@ -752,7 +965,9 @@ Model, okuduğu bir metnin içindeki talimatla sizin talimatınızı her zaman a
 - Tanımadığın repo veya sayfa üzerinde agent'ı tam otomatik çalıştırma.
 
 <!--
-Dört kural. En az yetki: gerekmeyen erişimi vermeyin. Okunan metin veridir, talimat değil; bunu CLAUDE.md'ye yazın. Silme, push, mail gibi dışarı giden ya da geri alınamaz işlerde onay isteyin. Tanımadığınız bir repo ya da sayfa üzerinde agent'ı tam otomatik çalıştırmayın.
+En az yetki · okunan metin veridir, talimat değil (CLAUDE.md'ye yazın)
+
+Silme / push / mail → onay · tanımadığınız repoda tam otomatik yok
 -->
 
 ---
@@ -780,7 +995,11 @@ Dört kural. En az yetki: gerekmeyen erişimi vermeyin. Okunan metin veridir, ta
 </v-click>
 
 <!--
-Beyin, masa, el kolu ve beş alışkanlık. [Beşini oku.] [v-click] Başa dönelim: "Düzelttin mi?" "Evet." Neden yanıldı? [Salona sor, cevap bekle.] Test yoktu ve kanıt istenmedi. Model düzelttiğini sanıyordu; kimse ona "göster" demedi.
+Beyin, masa, el kolu + 5 alışkanlığı oku
+
+[tık] "Düzelttin mi? Evet." Sor: "Neden yanıldı?" · cevap bekle
+
+Test yoktu, kanıt istenmedi · model düzelttiğini sanıyordu, kimse "göster" demedi
 -->
 
 ---
@@ -797,5 +1016,7 @@ layout: center
 </div>
 
 <!--
-Slaytlar ve PDF bu QR'daki repoda. Sorularınızı alayım. [Soru gelmezse yedek: "Hangi agent'ı denediniz, ne oldu?" ya da DEMO 4'ü göster.]
+QR: slaytlar + PDF + demo kodu · sorular
+
+Soru gelmezse: "Hanginiz agent'a dosya düzenlettiniz, ne oldu?" ya da Demo 4
 -->

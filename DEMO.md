@@ -1,6 +1,6 @@
 # Demo akışı
 
-Toplam ~12 dk: Demo 1–2 slayt 25'te (~8 dk), Demo 3 slayt 28'de (~2 dk), Demo 4 slayt 37'de ya da yedek (~2 dk).
+Toplam ~12 dk: Demo 1–2 slayt 25'te (~8 dk), Demo 3 slayt 29'de (~2 dk), Demo 4 slayt 38'de ya da yedek (~2 dk).
 
 ## Etkinlikten önce (17:30'a kadar, D1'de)
 
@@ -21,12 +21,12 @@ Toplam ~12 dk: Demo 1–2 slayt 25'te (~8 dk), Demo 3 slayt 28'de (~2 dk), Demo 
    - Göster: kod öneriyor. "Çalıştı mı?" sorusunu salona sor: chat bilemez, testi çalıştıramaz. Yapıştırmayı ve denemeyi sen yapacaksın.
 2. **Claude Code (terminal):** `cd demo/ortalama && claude`
    > Testler kırmızı. Kodu düzelt, testleri çalıştırarak doğrula.
-   - Göster: önce `CLAUDE.md`'yi okuyor (slayt 19), `npm test` çalıştırıyor, hatayı okuyor, `ortalama.js`'i düzenlemek için **izin istiyor** (slayt 40: el nereye uzanıyor). İzni ver.
-   - Testler yeşile dönünce: "Bitti" dediğinde sor: **"Hangi komutla doğruladın, çıktısı ne?"** (slayt 30'a ön gönderme).
+   - Göster: önce `CLAUDE.md`'yi okuyor (slayt 19), `npm test` çalıştırıyor, hatayı okuyor, `ortalama.js`'i düzenlemek için **izin istiyor** (slayt 41: el nereye uzanıyor). İzni ver.
+   - Testler yeşile dönünce: "Bitti" dediğinde sor: **"Hangi komutla doğruladın, çıktısı ne?"** (slayt 31'a ön gönderme).
    - `git diff` göster: yalnız `ortalama.js` değişti, test dosyası değişmedi (CLAUDE.md kuralı işe yaradı).
 3. **Söyle:** "İkisi de aynı türden bir model. Fark: biri sadece konuşabiliyor, öbürü dosyayı açıp testi çalıştırabiliyor."
 
-**Ters giderse:** model testi değiştirmeye kalkarsa bu bir hediye: durdur ve "İşte bu yüzden CLAUDE.md'ye 'testleri değiştirme' yazıyoruz" de (slayt 32). İnternet yoksa ekran görüntüsüyle anlat.
+**Ters giderse:** model testi değiştirmeye kalkarsa bu bir hediye: durdur ve "İşte bu yüzden CLAUDE.md'ye 'testleri değiştirme' yazıyoruz" de (slayt 33). İnternet yoksa ekran görüntüsüyle anlat.
 
 ## Demo 2 · Takvim MCP (~3 dk, slayt 25)
 
@@ -41,7 +41,7 @@ Toplam ~12 dk: Demo 1–2 slayt 25'te (~8 dk), Demo 3 slayt 28'de (~2 dk), Demo 
 
 **Ters giderse:** bağlantı yoksa `/mcp` çıktısını göster ve kavramı anlatmakla geç. Etkinlik silinmezse sonra elle sil.
 
-## Demo 3 · "Doğru mu?" ve "en zayıf 3 noktası" (~2 dk, slayt 28)
+## Demo 3 · "Doğru mu?" ve "en zayıf 3 noktası" (~2 dk, slayt 29)
 
 Chat'te, Demo 1'in **orijinal hatalı** `ortalama.js`'i ya da kısa bir plan metni ile, **iki ayrı yeni sohbette**:
 
@@ -50,7 +50,7 @@ Chat'te, Demo 1'in **orijinal hatalı** `ortalama.js`'i ya da kısa bir plan met
 
 Karşılaştır: birincisi genelde yumuşak ya da kısmi, ikincisi somut liste (döngünün 1'den başlaması, boş liste, sayı olmayan değerler). Not: bu kodda hata belirgin, model birincide de bulabilir. Bulursa: "Burada hata belli. Ama kendi yazdığınız, hatası belirsiz bir planda fark çok daha büyük." de.
 
-## Demo 4 · Bu sunumun kendisi (~2 dk, slayt 37 ya da soru-cevap yedeği)
+## Demo 4 · Bu sunumun kendisi (~2 dk, slayt 38 ya da soru-cevap yedeği)
 
 Terminalde `~/Documents/edu/AgenticEgitim`:
 - `PLAN.md`: Claude'un ucuz modele verdiği tarif ("Doğru ifade" satırları = şefin kalite kontrolü).

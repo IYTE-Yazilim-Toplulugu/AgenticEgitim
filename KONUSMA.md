@@ -37,10 +37,10 @@ Model metni harf harf değil, kelime parçalarıyla okur. Bunlara token diyoruz.
 Input: sizin gönderdiğiniz her şey. Output: modelin yazdığı. Output daha pahalı, çünkü model her token'ı bir öncekine bakarak tek tek üretiyor; input'u ise toplu okuyor. **Ne yapmalı:** "Kısa cevap ver", "yalnız değişen satırları göster" demek hem hızlandırır hem ucuzlatır.
 
 **9 · Her mesajda bütün sohbet yeniden gider**
-Çoğu kişinin bilmediği şey bu. Modelin hafızası yok; her mesajda harness bütün sohbeti baştan gönderiyor. 30. mesajı yazdığınızda önceki 29'u yeniden okunuyor. Önbellek bunu ucuzlatıyor ama masa yine doluyor. **Ne yapmalı:** konu değişince yeni sohbet açın.
+Her mesajda sohbet yeniden gider, ne demek bu? Diyelim ki chat'i açtım ve bir mesaj yolladım: sadece bu mesaj gitti, yanıt geldi, tamam. [tık] Ardından ikinci bir mesaj attım: bu sefer modele ilk mesajım, modelin bana verdiği cevap ve yeni mesajım beraber gidiyor. [tık] Üçüncü mesajda 1, 1'in yanıtı, 2, 2'nin yanıtı ve 3, hepsi beraber yeniden gidiyor. Neden böyle? Modeller hafızasızdır arkadaşlar, sadece token üretme makinesidir; hatırlatmanın tek yolu metni masaya tekrar koymak. Önbellek bunu ucuzlatır ama masa yine dolar. Bundan ötürü, özellikle kod yazarken yeni bir şey yapacaksanız yeni chat açın, sohbetiniz dolmasın.
 
 **10 · Context = masa**
-Masanın boyutu sınırlı. Dolmaya başlayınca eskiler masadan düşüyor ya da özetleniyor, model kenardakileri gözden kaçırıyor. Uzun bir sohbette başta söylediğiniz kuralların yavaş yavaş silikleşmesi bundan. **Neden önemli:** "model aptallaştı" dediğiniz anların çoğu aslında masanın dolması.
+Masada neler var? Aracın kendi sistem promptu, CLAUDE.md, sohbet geçmişi, okunan dosyalar ve komut çıktıları, bir de sizin prompt'unuz. [tık] Prompt, masaya sizin koyduğunuz kısım ve çoğu zaman en küçüğü: bu sunumu hazırlarken ben daha tek kelime yazmadan masa 45 bin token'dı, benim mesajlarım ise birkaç yüz token. Masa sınırlı; dolunca eskiler düşüyor ya da özetleniyor, uzun sohbette baştaki kurallar silikleşiyor. **Neden önemli:** "model aptallaştı" dediğiniz anların çoğu aslında masanın dolması.
 
 **11 · Masa dolunca ne yapmalı?**
 Dört alışkanlık. Bir konu, bir sohbet. Uzun işte "şu ana kadarı özetle" deyip özeti yeni sohbete taşıyın. Her seferinde tekrar yazdığınız kuralları bir dosyaya koyun, birazdan göreceğiz. Bir de masaya ne koyduğunuzu seçin: bütün projeyi değil, ilgili dosyaları verin.
@@ -100,66 +100,69 @@ Efor, modelin cevap vermeden önce ne kadar düşüneceği. Yüksek efor daha iy
 **26 · Bölüm kapağı**
 Aynı araçla biri harika sonuç alıyor, diğeri almıyor. Bu kısım o farkla ilgili.
 
-**27 · Zayıf model, güçlü model**
-Ucuz ya da zayıf bir modele ne istediğinizi adım adım, örnekle anlatmanız gerekir. Güçlü model niyetinizi okur, ama okuyacağı bilgiyi yine siz veriyorsunuz. **Ne yapmalı:** ikisinde de üç şey yazın: ne yapıyoruz, neden ve "bitti" ne demek.
+**27 · İyi bir prompt'un 4 parçası**
+Masada en küçük kısım prompt, ama tamamen sizin kontrolünüzde olan tek kısım. İyi bir prompt'un dört parçası var: ne yapılacak, neden ve kim için, sınırlar ve "bitti" ne demek. [tık] Zayıf ya da ucuz bir modele bunlara ek olarak "nasıl"ı da yazmanız gerekir: adım adım, örnekle. Güçlü model niyetinizi okur, ama okuyacağı bilgiyi yine siz veriyorsunuz.
 
-**28 · "Doğrula" deme, "eleştir" de**
+**28 · Aynı iş, üç prompt**
+"Duyuru yaz" derseniz ortalama bir metin gelir, çünkü model ne için yazdığını bilmiyor. [tık] Zayıf bir modele biçimi ve bir örneği verirsiniz, o kalıbı kopyalar ve tutarlı olur. [tık] Güçlü bir modele hedefi, kitleyi ve sınırı verirsiniz; nasıl yapacağını kendisi bulur. [tık] Kısacası: zayıfa nasıl, güçlüye neden. Az önceki "hedef + sınır" slaytı da tam bunu söylüyordu.
+
+**29 · "Doğrula" deme, "eleştir" de**
 "Bu doğru mu?" diye sorarsanız çoğu zaman "evet, doğru görünüyor" gelir. **Neden:** model size katılmaya meyilli, evet/hayır sorusu da onu "evet"e çeker. "Bunun en zayıf üç noktası ne?" diye sorduğunuzda bu eğilim kırılıyor ve somut sorunlar geliyor. [İstersen DEMO 3: aynı kodu iki soruyla sor.]
 
-**29 · Bir projeye nasıl başlanır?**
+**30 · Bir projeye nasıl başlanır?**
 Kod yazdırmadan önce tartışın: "Neyi yanlış varsayıyorum, başka hangi seçenekler var?" Sonra planı bir dosyaya yazın. **Neden dosya:** sohbet kayar ama dosya kaymaz; agent her seferinde planı okur. Ben kendi projelerimde Claude'la planlıyorum, başka bir agent uyguluyor, Claude diff'i inceliyor; bu sunum da tam böyle hazırlandı, birazdan göstereceğim.
 
-**30 · "Bitti"ye güvenme**
+**31 · "Bitti"ye güvenme**
 Kancaya dönelim: "Düzelttin mi?" "Evet." "Bitti" bir iddia, kanıt değil. Kanıt üç şey: diff'e bakmak (ne değişti), test (çalışıyor mu), git (bozulursa geri dönebilir miyim). **Ne yapmalı:** "bitti" gelince "hangi komutla doğruladın, çıktısı ne?" diye sorun. Çoğu zaman cevap "doğrulamadım" olacak. Kendi başımdan geçen bir örnek: bir agent'a bir cevabı dosyaya "aynen" kaydetmesini söyledim; "kaydettim" dedi, ama kayıttaki metin aslından yüz kelime kadar farklıydı.
 
-**31 · TDD: testi önce yaz**
+**32 · TDD: testi önce yaz**
 Test Driven Development: önce kırılan bir test yazarsınız, sonra testi geçecek kodu, en son da düzenlersiniz. Agent'la bu çok iyi işliyor: testi insan yazıyor ya da onaylıyor, agent da test yeşile dönene kadar uğraşıyor. **Neden:** test, "bitti"yi iddiadan kanıta çeviriyor ve agent'a net bir hedef veriyor.
 
-**32 · TDD pratikte**
+**33 · TDD pratikte**
 Örnekte iki test var. Boş liste testi önemli, çünkü onu siz düşündünüz; agent kendi başına atlayabilirdi. Bir de CLAUDE.md'ye mutlaka "testleri değiştirme" yazın. **Neden:** test kırmızıyken en kısa yol testi silmek ya da beklenen değeri değiştirmek, ve agent bunu gerçekten yapabiliyor. Diff'te test dosyası değişmişse durun ve bakın.
 
-**33 · Uzun sohbette kayma**
+**34 · Uzun sohbette kayma**
 Uzun bir sohbette model baştaki kurallarını silikleştirir ve sohbette öğrendiklerini her cevaba karıştırır. Bunu kendim denedim: aynı soruyu, kelimesi kelimesine, bir kez taze sohbette, bir kez 16 saat ve altı tur sonra sordum. İkinci cevap daha isabetliydi ama sohbetten öğrendiği bilgileri sorunun içinde varmış gibi sundu, kaynağını söylemedi. Dışarıdan bakan biri bunu fark edemez. **Ne yapmalı:** önemli bir karardan önce yeni bir sohbet açın, özeti verin ve "karşı tarafı savun" deyin.
 
 ---
 
 ## 4 · İleri
 
-**34 · Bölüm kapağı**
+**35 · Bölüm kapağı**
 Son bölüm: birden çok agent, maliyet ve güvenlik.
 
-**35 · Orkestrasyon: bir şef, çok işçi**
+**36 · Orkestrasyon: bir şef, çok işçi**
 Şef agent planlıyor, işi bölüyor; işçiler parçaları yapıyor; şef birleştirip denetliyor. Güzel tarafı şu: her işçinin kendi temiz masası var, şefin masası dolmuyor. **Ne zaman:** birbirinden bağımsız işlerde, örneğin aynı anda beş kaynağı araştırmak ya da bağımsız dosyalar yazmak.
 
-**36 · Brooks yasası**
+**37 · Brooks yasası**
 1975'ten bir yazılım kuralı: geciken bir projeye insan eklemek onu daha da geciktirir. Binayı düşünün: 90 kişi 9 kişiden on kat hızlı bina yapamaz, çünkü temel kurumadan kat çıkılmıyor ve herkes birbirini bekliyor. Agent'larda da öyle: işler birbirine bağlıysa daha çok agent daha çok çakışma demek. **Ne yapmalı:** önce bağımsız parçalara bölün, sonra paralelleştirin.
 
-**37 · Bu sunum nasıl yapıldı?**
+**38 · Bu sunum nasıl yapıldı?**
 Şimdi gördüğünüz slaytları ben yazmadım. Claude şef oldu: araştırdı, planı yazdı, sonucu denetledi, konuşma metnini yazdı. Slaytları Google'ın ucuz modeli Gemini 4 Hydrogen yazdı; görselleri de Hydrogen, Gemini'nin görsel aracını çağırarak çizdirdi. Tabloya bakın, sürpriz var: en çok token'ı işçi değil şef harcadı. **Neden:** şefin sohbeti uzundu, slayt 9'u hatırlayın, her turda bütün masa yeniden gidiyor; önbellek sayesinde ucuza geldi ama yine de en büyük kalem o.
 
-İşçi tarafında iki ders var. İlk tur hiçbir şey yazamadı, çünkü örnek dosyayı okuma iznini ona baştan vermemiştim. Düzeltme turu da ilk yazımdan pahalıya geldi, çünkü taşma kontrolü için kendine bir test betiği yazdı. "Ucuz sonunda pahalı"nın küçük bir örneği. **Ne yapmalı:** ucuz modele net tarif ve gereken izinleri baştan verin, denetimi güçlü modelde tutun.
+İşçi tarafında iki ders var. İlk tur hiçbir şey yazamadı, çünkü örnek dosyayı okuma iznini ona baştan vermemiştim. Düzeltme turu da ilk yazımdan pahalıya geldi, çünkü taşma kontrolü için kendine bir test betiği yazdı. "Ucuz sonunda pahalı"nın küçük bir örneği. **Ne yapmalı:** ucuz modele net tarif ve gereken izinleri baştan verin, denetimi güçlü modelde tutun. Bir de şefin kendi hatası var: 95 kez modeli çağırdım ve masa 45 binden 235 bin token'a büyüdü, çünkü düzeltme turunda yalnız değişen kısma değil bütün sunuma yeniden baktım. Şimdi kuralım şu: her turdan önce git'te bir başlangıç noktası koy, sonra sadece diff'i oku.
 
-**38 · Ucuz modellerle maliyet düşürme**
+**39 · Ucuz modellerle maliyet düşürme**
 Pahalı modeli her işe koşmayın: plan ve denetim güçlü modele, net tarifli tekrar eden iş ucuz modele. Ama dikkat: ucuz sonunda pahalıya patlayabilir. Yanlış iş, düzeltme turları ve en çok da sizin zamanınız. **Ne yapmalı:** ucuz modele net bir plan verin, çıktısını güçlü modele denetletin.
 
-**39 · Açık ağırlıklı modeller**
+**40 · Açık ağırlıklı modeller**
 Önemli bir ayrım: açık ağırlık, açık kaynak demek değil. Açık ağırlıkta eğitilmiş model dosyasını indirebiliyorsunuz; eğitim verisi ve kodu çoğu zaman açık değil. Artısı: kendi bilgisayarınızda çalışır, veriniz dışarı çıkmaz. Eksisi: genelde en iyi kapalı modellerden zayıf ve güvenlik filtreleri gevşetilmiş olabilir; o durumda sorumluluk tamamen sizde.
 
-**40 · Güvenlik: el nereye uzanıyor?**
+**41 · Güvenlik: el nereye uzanıyor?**
 Agent'ın eli neye uzanıyorsa hatası da oraya uzanır: dosyalarınıza, terminalinize, mailinize. Başta her komutta sorsun, güvendikçe gevşetin. Agent'ı proje klasörüne kapatan ve ağını kesen bir sandbox kullanın. Bash'in zayıf yanı da şu: harness'a yalnızca bir komut metni gidiyor, ne yapacağını denetlemek zor. O yüzden geri alınamaz işlere ayrı araç ve onay koyun.
 
-**41 · Prompt injection**
+**42 · Prompt injection**
 Model, okuduğu bir metnin içindeki talimatla sizin talimatınızı her zaman ayıramıyor. Risk sadece sizin yapıştırdığınız metin değil; agent'ın okuduğu her şey: web sayfası, bir README, GitHub issue'su, mail, MCP çıktısı. [Örneği göster.] Bu satır sayfada görünmüyor ama agent okuyor.
 
-**42 · Ne yapmalı?**
+**43 · Ne yapmalı?**
 Dört kural. En az yetki: gerekmeyen erişimi vermeyin. Okunan metin veridir, talimat değil; bunu CLAUDE.md'ye yazın. Silme, push, mail gibi dışarı giden ya da geri alınamaz işlerde onay isteyin. Tanımadığınız bir repo ya da sayfa üzerinde agent'ı tam otomatik çalıştırmayın.
 
 ---
 
 ## Kapanış
 
-**43 · Özet**
+**44 · Özet**
 Beyin, masa, el kolu ve beş alışkanlık. [Beşini oku.] [v-click] Başa dönelim: "Düzelttin mi?" "Evet." Neden yanıldı? [Salona sor, cevap bekle.] Test yoktu ve kanıt istenmedi. Model düzelttiğini sanıyordu; kimse ona "göster" demedi.
 
-**44 · Soru-cevap**
+**45 · Soru-cevap**
 Slaytlar ve PDF bu QR'daki repoda. Sorularınızı alayım. [Soru gelmezse yedek: "Hangi agent'ı denediniz, ne oldu?" ya da DEMO 4'ü göster.]
