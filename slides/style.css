@@ -1,0 +1,24 @@
+/* Yeni başlayanlar için: === gibi işaretler birleşik simgeye dönüşmesin */
+.slidev-code, code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.kod-kucuk .slidev-code { --slidev-code-font-size: 11px; --slidev-code-line-height: 15px; }
+
+.slidev-layout p,
+.slidev-layout li,
+.slidev-layout blockquote,
+.slidev-layout td,
+.slidev-layout th {
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.slidev-layout blockquote {
+  padding: 0.5rem 0.9rem;
+}
+
+.slidev-layout td,
+.slidev-layout th {
+  padding: 0.65rem 0.75rem;
+}
+
+/* "Bu sunum nasıl yapıldı?" tablosu sığsın */
+.tablo-kucuk td, .tablo-kucuk th { font-size: 1.05rem; padding: 0.3rem 0.6rem; line-height: 1.3; }

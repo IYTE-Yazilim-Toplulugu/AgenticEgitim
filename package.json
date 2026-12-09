@@ -1,0 +1,17 @@
+{
+  "name": "agentic-egitim",
+  "version": "1.0.0",
+  "description": "Agentic AI eğitimi — Yazılım Topluluğu, Slidev sunumu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "slaytlar": "slidev slides/slides.md --open",
+    "slaytlar:build": "slidev build slides/slides.md --out ../dist",
+    "slaytlar:pdf": "slidev export slides/slides.md --output Agentic-AI-Egitimi.pdf"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.65.1"
+  }
+}
