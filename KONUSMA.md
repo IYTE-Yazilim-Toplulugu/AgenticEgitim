@@ -80,7 +80,7 @@ README insanlar için, CLAUDE.md agent için: proje nasıl çalışır, nasıl t
 Skill bir iş için hazırlanmış talimat paketi: "PDF nasıl doldurulur", "sunum nasıl hazırlanır" gibi. Başta masaya yalnızca adı ve kısa açıklaması konuyor, gövdesi lazım olunca açılıyor. **Neden:** 50 skill'in tamamını masaya koysanız masa daha işe başlamadan dolar. Kütüphane kataloğu gibi düşünün: önce künyeye bakarsınız, kitabı gerekince alırsınız.
 
 **22 · MCP = standart priz**
-MCP, agent'ı takvim, Drive, GitHub gibi dış servislere bağlayan ortak bir priz standardı. Bir kez yazılan bir MCP sunucusunu her uyumlu agent kullanabiliyor. Sık yapılan bir karışıklık: MCP, computer use değil. MCP servisle düzgün bir arayüzden konuşmak; computer use ise ekran görüntüsü alıp fareyle tıklamak. Birazdan takvime MCP ile etkinlik ekleyeceğiz.
+MCP, agent'ı takvim, Drive, GitHub gibi dış servislere bağlayan ortak bir priz standardı. Bir kez yazılan bir MCP sunucusunu her uyumlu agent kullanabiliyor. Sık yapılan bir karışıklık: MCP, computer use değil. MCP servisle düzgün bir arayüzden konuşmak; computer use ise ekran görüntüsü alıp fareyle tıklamak. Birazdan demoda görelim: Demo 2'de takvime MCP ile bir etkinlik ekleyip sonra sileceğiz.
 
 **23 · Hooks**
 Hook "her X olduğunda Y yap" demek: dosya düzenlenince formatter çalışsın, tehlikeli bir komuttan önce kontrol yapılsın. Önemli nokta: hook'u model değil harness çalıştırıyor, yani model unutsa bile oluyor. **Ne yapmalı:** prompt'a "şunu sakın unutma" diye yazdığınız her şey aslında bir hook adayı.
@@ -89,7 +89,7 @@ Hook "her X olduğunda Y yap" demek: dosya düzenlenince formatter çalışsın,
 Efor, modelin cevap vermeden önce ne kadar düşüneceği. Yüksek efor daha iyi plan demek ama daha çok token ve süre de demek. **Ne yapmalı:** yeniden adlandırma, format gibi basit işlerde düşük; tasarım ya da zor bir hatada yüksek. Her şeye max vermek parayı yakmaktır.
 
 **25 · Demo**
-[DEMO.md → Demo 1 ve 2, ~8 dk.] Şimdi anlattıklarımızı canlı görelim. Aynı isteği önce chat'e, sonra Claude Code'a vereceğim; sonra takvime MCP ile bir etkinlik ekleteceğim.
+[DEMO.md → Demo 1 ve 2, ~8 dk.] Şimdi bunu demoda görelim. Demo 1'de aynı isteği önce chat'e, sonra Claude Code'a vereceğim; aradaki farkı siz yakalayın. Demo 2'de de takvime MCP ile bir etkinlik ekleteceğim, sonra sildireceğim.
 
 [Mola, 5 dk.]
 
@@ -107,7 +107,7 @@ Masada en küçük kısım prompt, ama tamamen sizin kontrolünüzde olan tek k�
 "Duyuru yaz" derseniz ortalama bir metin gelir, çünkü model ne için yazdığını bilmiyor. [tık] Zayıf bir modele biçimi ve bir örneği verirsiniz, o kalıbı kopyalar ve tutarlı olur. [tık] Güçlü bir modele hedefi, kitleyi ve sınırı verirsiniz; nasıl yapacağını kendisi bulur. [tık] Kısacası: zayıfa nasıl, güçlüye neden. Az önceki "hedef + sınır" slaytı da tam bunu söylüyordu.
 
 **29 · "Doğrula" deme, "eleştir" de**
-"Bu doğru mu?" diye sorarsanız çoğu zaman "evet, doğru görünüyor" gelir. **Neden:** model size katılmaya meyilli, evet/hayır sorusu da onu "evet"e çeker. "Bunun en zayıf üç noktası ne?" diye sorduğunuzda bu eğilim kırılıyor ve somut sorunlar geliyor. [İstersen DEMO 3: aynı kodu iki soruyla sor.]
+"Bu doğru mu?" diye sorarsanız çoğu zaman "evet, doğru görünüyor" gelir. **Neden:** model size katılmaya meyilli, evet/hayır sorusu da onu "evet"e çeker. "Bunun en zayıf üç noktası ne?" diye sorduğunuzda bu eğilim kırılıyor ve somut sorunlar geliyor. Şimdi bunu demoda görelim. Demo 3'te aynı kodu iki ayrı sohbette iki farklı soruyla soracağım; hangisi daha çok iş çıkarıyor, siz söyleyin. [DEMO.md → Demo 3, ~2 dk.]
 
 **30 · Bir projeye nasıl başlanır?**
 Kod yazdırmadan önce tartışın: "Neyi yanlış varsayıyorum, başka hangi seçenekler var?" Sonra planı bir dosyaya yazın. **Neden dosya:** sohbet kayar ama dosya kaymaz; agent her seferinde planı okur. Ben kendi projelerimde Claude'la planlıyorum, başka bir agent uyguluyor, Claude diff'i inceliyor; bu sunum da tam böyle hazırlandı, birazdan göstereceğim.
@@ -141,6 +141,8 @@ Son bölüm: birden çok agent, maliyet ve güvenlik.
 Şimdi gördüğünüz slaytları ben yazmadım. Claude şef oldu: araştırdı, planı yazdı, sonucu denetledi, konuşma metnini yazdı. Slaytları Google'ın ucuz modeli Gemini 4 Hydrogen yazdı; görselleri de Hydrogen, Gemini'nin görsel aracını çağırarak çizdirdi. Tabloya bakın, sürpriz var: en çok token'ı işçi değil şef harcadı. **Neden:** şefin sohbeti uzundu, slayt 9'u hatırlayın, her turda bütün masa yeniden gidiyor; önbellek sayesinde ucuza geldi ama yine de en büyük kalem o.
 
 İşçi tarafında iki ders var. İlk tur hiçbir şey yazamadı, çünkü örnek dosyayı okuma iznini ona baştan vermemiştim. Düzeltme turu da ilk yazımdan pahalıya geldi, çünkü taşma kontrolü için kendine bir test betiği yazdı. "Ucuz sonunda pahalı"nın küçük bir örneği. **Ne yapmalı:** ucuz modele net tarif ve gereken izinleri baştan verin, denetimi güçlü modelde tutun. Bir de şefin kendi hatası var: 95 kez modeli çağırdım ve masa 45 binden 235 bin token'a büyüdü, çünkü düzeltme turunda yalnız değişen kısma değil bütün sunuma yeniden baktım. Şimdi kuralım şu: her turdan önce git'te bir başlangıç noktası koy, sonra sadece diff'i oku.
+
+Şimdi bunu demoda görelim. Demo 4'te terminalde bu sunumun PLAN.md'sini ve OLCUM.md'sini açacağım; şefin işçiye verdiği tarifi kendi gözünüzle görün. [DEMO.md → Demo 4, ~2 dk. Süre yoksa soru-cevapta göster.]
 
 **39 · Ucuz modellerle maliyet düşürme**
 Pahalı modeli her işe koşmayın: plan ve denetim güçlü modele, net tarifli tekrar eden iş ucuz modele. Ama dikkat: ucuz sonunda pahalıya patlayabilir. Yanlış iş, düzeltme turları ve en çok da sizin zamanınız. **Ne yapmalı:** ucuz modele net bir plan verin, çıktısını güçlü modele denetletin.

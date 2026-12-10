@@ -112,7 +112,7 @@ Kütüphane kataloğu: önce künye, gerekince kitap
 **22 · MCP = standart priz**
 Agent'ı takvim, Drive, GitHub'a bağlayan ortak priz · bir kez yazılır, her agent takar
 **Karıştırmayın:** MCP ≠ computer use · MCP düzgün arayüz, computer use ekran görüntüsü + fare
-"Birazdan takvime MCP ile etkinlik ekleteceğiz"
+"Birazdan demoda görelim" · Demo 2: takvime MCP ile etkinlik ekle, sonra sil
 
 **23 · Hooks**
 "Her X olunca Y yap": düzenleme sonrası formatter, tehlikeli komut öncesi kontrol
@@ -124,6 +124,7 @@ Cevaptan önce ne kadar düşüneceği · yüksek = iyi plan ama çok token ve s
 **Ne yapmalı:** basit iş düşük, tasarım / zor hata yüksek · her şeye max = para yakmak
 
 **25 · Demo**
+"Şimdi bunu demoda görelim" · Demo 1: aynı istek, chat ve agent · Demo 2: takvime MCP ile etkinlik ekle, sonra sil
 → DEMO.md Demo 1 + 2 (~8 dk)
 Sonra 5 dk mola
 
@@ -146,7 +147,8 @@ Sor: "Duyuru yaz" deseniz ne gelir? · ortalama bir metin, ne olduğunu bilmiyor
 **29 · "Doğrula" deme, "eleştir" de**
 Sor: "Bu doğru mu?" deyince ne gelir? · "evet, doğru görünüyor"
 **Neden:** model size katılmaya meyilli, evet/hayır sorusu "evet"e çeker
-**Ne yapmalı:** "en zayıf 3 noktası ne?" → somut sorunlar · (istersen Demo 3)
+**Ne yapmalı:** "en zayıf 3 noktası ne?" → somut sorunlar
+"Şimdi bunu demoda görelim" · Demo 3: aynı kod, iki soru, iki cevap → DEMO.md (~2 dk)
 
 **30 · Bir projeye nasıl başlanır?**
 Tartış → yol haritası → PLAN.md → uygula → diff
@@ -193,6 +195,7 @@ Sor: "90 kişi 9 kişiden 10 kat hızlı bina yapar mı?" · temel kurumadan kat
 Tabloyu göster · sürpriz: en çok token'ı şef yedi · **neden:** uzun sohbet → slayt 9
 İşçi: 1. tur boşa (okuma izni yoktu) · düzeltme turu pahalı (kendine test betiği yazdı)
 Şefin hatası: 95 çağrı, masa 45k → 235k, düzeltmede bütün sunuma yeniden baktı · yeni kural: başlangıç noktası + yalnız diff
+"Şimdi bunu demoda görelim" · Demo 4: bu sunumun PLAN.md'si ve OLCUM.md'si → DEMO.md (~2 dk) · süre yoksa soru-cevaba bırakın
 
 **39 · Ucuz modellerle maliyet düşürme**
 Plan ve denetim → güçlü model · net tarifli tekrar eden iş → ucuz model

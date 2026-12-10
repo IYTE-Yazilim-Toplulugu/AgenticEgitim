@@ -508,14 +508,14 @@ Kütüphane kataloğu: önce künye, gerekince kitap
 - Bir kez MCP sunucusu yazılır, her uyumlu agent takabilir.
 - **MCP ≠ computer use.** MCP: servisle düzgün bir arayüzden konuşmak. Computer use: ekran görüntüsü alıp fareyle tıklamak.
 
-<div class="mt-8 text-base opacity-60">Demoda: takvime MCP ile etkinlik ekleyeceğiz.</div>
+<div class="mt-8 text-base opacity-60">Birazdan demoda görelim · Demo 2: takvime MCP ile etkinlik ekle, sonra sil</div>
 
 <!--
 Agent'ı takvim, Drive, GitHub'a bağlayan ortak priz · bir kez yazılır, her agent takar
 
 **Karıştırmayın:** MCP ≠ computer use · MCP düzgün arayüz, computer use ekran görüntüsü + fare
 
-"Birazdan takvime MCP ile etkinlik ekleteceğiz"
+"Birazdan demoda görelim" · Demo 2: takvime MCP ile etkinlik ekle, sonra sil
 -->
 
 ---
@@ -556,10 +556,15 @@ layout: center
 
 # Demo
 
-1. Aynı istek: chat'te ve Claude Code'da
-2. Takvim MCP: *"Gelecek perşembeye etkinlik ekle, sonra sil"*
+<div class="demo-gecis">
+  <b>Şimdi bunu demoda görelim.</b><br>
+  Demo 1: aynı istek, chat ve agent<br>
+  Demo 2: takvime MCP ile etkinlik ekle, sonra sil
+</div>
 
 <!--
+"Şimdi bunu demoda görelim" · Demo 1: aynı istek, chat ve agent · Demo 2: takvime MCP ile etkinlik ekle, sonra sil
+
 → DEMO.md Demo 1 + 2 (~8 dk)
 
 Sonra 5 dk mola
@@ -657,12 +662,16 @@ Sor: "Duyuru yaz" deseniz ne gelir? · ortalama bir metin, ne olduğunu bilmiyor
 
 > **Neden:** model sana katılmaya meyillidir; evet/hayır sorusu "evet"e çeker. Açık uçlu eleştiri istemek o eğilimi kırar.
 
+<div class="demo-gecis"><b>Şimdi bunu demoda görelim.</b> Demo 3: aynı kod, iki soru, iki cevap</div>
+
 <!--
 Sor: "Bu doğru mu?" deyince ne gelir? · "evet, doğru görünüyor"
 
 **Neden:** model size katılmaya meyilli, evet/hayır sorusu "evet"e çeker
 
-**Ne yapmalı:** "en zayıf 3 noktası ne?" → somut sorunlar · (istersen Demo 3)
+**Ne yapmalı:** "en zayıf 3 noktası ne?" → somut sorunlar
+
+"Şimdi bunu demoda görelim" · Demo 3: aynı kod, iki soru, iki cevap → DEMO.md (~2 dk)
 -->
 
 ---
@@ -877,6 +886,8 @@ Sor: "90 kişi 9 kişiden 10 kat hızlı bina yapar mı?" · temel kurumadan kat
 
 <div class="text-sm opacity-60 mt-2">Kaynak: oturum kayıtlarındaki <code>usage</code> alanları · ayrıntı: <code>OLCUM.md</code></div>
 
+<div class="demo-gecis demo-gecis-sikisik"><b>Şimdi bunu demoda görelim.</b> Demo 4: bu sunumun PLAN.md'si ve OLCUM.md'si</div>
+
 <!--
 "Bu slaytları ben yazmadım" · Claude şef (plan, denetim, konuşma) · Hydrogen işçi (slayt + görsel)
 
@@ -885,6 +896,8 @@ Tabloyu göster · sürpriz: en çok token'ı şef yedi · **neden:** uzun sohbe
 İşçi: 1. tur boşa (okuma izni yoktu) · düzeltme turu pahalı (kendine test betiği yazdı)
 
 Şefin hatası: 95 çağrı, masa 45k → 235k, düzeltmede bütün sunuma yeniden baktı · yeni kural: başlangıç noktası + yalnız diff
+
+"Şimdi bunu demoda görelim" · Demo 4: bu sunumun PLAN.md'si ve OLCUM.md'si → DEMO.md (~2 dk) · süre yoksa soru-cevaba bırakın
 -->
 
 ---

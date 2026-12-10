@@ -22,3 +22,7 @@
 
 /* "Bu sunum nasıl yapıldı?" tablosu sığsın */
 .tablo-kucuk td, .tablo-kucuk th { font-size: 1.05rem; padding: 0.3rem 0.6rem; line-height: 1.3; }
+
+/* Demo geçiş satırı: büyük, renksiz, her demo noktasında aynı */
+.demo-gecis { margin-top: 1.25rem; padding: 0.6rem 1.1rem; border: 2px solid black; border-radius: 0.5rem; font-size: 1.6rem; line-height: 1.4; }
+.demo-gecis-sikisik { margin-top: 0.5rem; padding: 0.35rem 1rem; font-size: 1.35rem; }
